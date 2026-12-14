@@ -40,7 +40,7 @@ read-only for this workflow.
 The output document — path pattern, frontmatter schema, body template, and
 follow-up semantics — is defined once in
 [`references/artifact-contract.md`](references/artifact-contract.md).
-Consumers (`/create_plan`, `/enhance_research`) depend on that exact shape;
+Consumers (`/create-plan`, `/enhance-research`) depend on that exact shape;
 emit it precisely.
 
 ## Process guidance

@@ -18,7 +18,7 @@ This approach reduces errors, improves code quality, and creates documentation t
 |---------|-------------|
 | `/research-codebase` | Document and explain the codebase as it exists |
 | `/create-plan` | Create implementation plans that separate binding obligations from design guidance |
-| `/implement-plan` | Execute approved plans phase by phase with verification and an implementation record; `/implement_plan` remains a deprecated 2.x alias |
+| `/implement-plan` | Execute approved plans phase by phase with verification and an implementation record |
 | `/iterate-plan` | Update existing plans based on feedback |
 | `/enhance-plan` | Synthesize multiple opinions into plan improvements |
 | `/enhance-research` | Improve research documents with additional findings |
@@ -30,7 +30,7 @@ This approach reduces errors, improves code quality, and creates documentation t
 | `/debug` | Investigate problems via logs, DB state, and git history without editing files |
 | `/create-test-plan` | Create comprehensive test plans and TDD strategies |
 | `/tdd` | Execute full TDD cycle with Red/Green/Refactor verification |
-| `/test-suite` | Create, update, and maintain test suites (audit, adopt, init, update, gaps, run, ci, standardize); `/test_suite` remains a deprecated 2.x alias |
+| `/test-suite` | Create, update, and maintain test suites (audit, adopt, init, update, gaps, run, ci, standardize) |
 | `/refactor_candidates` | Discover and index God-like modules as refactoring candidates |
 | `/refactor` | Refactor monolithic modules into focused, testable modules |
 | `/tech-debt-sweep` | Scan codebase for technical debt and generate paydown plan |
@@ -222,14 +222,11 @@ After a manual copy install, your `~/.claude/` directory should look like:
 ~/.claude/
 ├── commands/
 │   │                          # RPA core
-│   ├── implement_plan.md
 │   ├── validate_plan.md
 │   ├── create_handoff.md
 │   ├── resume_handoff.md
 │   ├── commit.md
 │   ├── debug.md
-│   │                          # Testing
-│   ├── test_suite.md
 │   │                          # Refactoring & tech debt
 │   ├── refactor_candidates.md
 │   ├── refactor.md
@@ -239,12 +236,10 @@ After a manual copy install, your `~/.claude/` directory should look like:
 │   ├── codebase-locator.md
 │   ├── codebase-analyzer.md
 │   ├── codebase-pattern-finder.md
-│   ├── code-analyzer.md
 │   ├── file-analyzer.md
 │   ├── thoughts-locator.md
 │   ├── thoughts-analyzer.md
 │   ├── web-search-researcher.md
-│   ├── parallel-worker.md
 │   │                          # Testing
 │   ├── test-analyzer.md
 │   ├── test-architect.md
@@ -531,8 +526,8 @@ checkout. The command is a thin Claude adapter over the shared
 
 ### /implement-plan
 
-Executes an approved implementation plan. A thin Claude adapter
-(`/implement_plan`) remains over the shared `skills/implement-plan/` kernel.
+Executes an approved implementation plan through the shared
+`skills/implement-plan/` kernel.
 
 **Flow:**
 1. Read the plan, establish the baseline, re-verify earlier work on resume

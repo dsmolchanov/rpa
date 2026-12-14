@@ -133,7 +133,7 @@ Cannot generate trends report.
 Found: X sweep reports
 Required: At least 2
 
-Run `/tech_debt_sweep` to generate your first (or another) sweep report.
+Run `/tech-debt-sweep` to generate your first (or another) sweep report.
 ```
 
 ### Missing Metrics in Older Sweeps

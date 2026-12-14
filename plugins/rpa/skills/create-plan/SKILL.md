@@ -35,7 +35,7 @@ The plan path, required sections, phase structure, and verification format are
 defined once in
 [`references/artifact-contract.md`](references/artifact-contract.md). Read that
 file before writing. Keep the stable section names so `/implement-plan`,
-`/iterate_plan`, `/enhance_plan`, and `/validate_plan` can consume the result.
+`/iterate-plan`, `/enhance-plan`, and `/validate_plan` can consume the result.
 
 ## Process guidance
 

@@ -1,9 +1,9 @@
 # Research document — artifact contract
 
-Single source of truth for the `/research_codebase` output format
+Single source of truth for the `/research-codebase` output format
 (conventions §9). Extracted unchanged from the frozen baseline
 (`commands/research_codebase.md`, steps 5–6 at plugin SHA `a7de5f6`) so
-`/create_plan` and `/enhance_research` keep consuming the same stable shape.
+`/create-plan` and `/enhance-research` keep consuming the same stable shape.
 
 ## Path
 
@@ -95,10 +95,10 @@ replaced with GitHub permalinks
 Two distinct update flows, each with its own frontmatter metadata — both
 preserved exactly as in the baseline:
 
-- **Follow-up research** (`/research_codebase`, step 9 of the baseline):
+- **Follow-up research** (`/research-codebase`, step 9 of the baseline):
   appends a `## Follow-up Research [timestamp]` section to the same
   document, updates `last_updated` and `last_updated_by`, and adds
   `last_updated_note: "Added follow-up research for [brief description]"`.
-- **Enhancement** (`/enhance_research`): updates `last_updated` /
+- **Enhancement** (`/enhance-research`): updates `last_updated` /
   `last_updated_by` and adds
   `enhancement_note: "Enhanced based on user feedback: [brief summary]"`.

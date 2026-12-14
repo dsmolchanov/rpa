@@ -206,7 +206,6 @@ Recommended workflow:
 2. `/commit` - Create atomic commits for changes
 3. `/validate_plan` - Verify implementation correctness (plan conformance)
 4. `/code-review` (native) - Bug-focused review of the diff quality
-5. `/describe_pr` - Generate PR description
 
 The validation works best after commits are made, as it can analyze the git history to understand what was implemented.
 

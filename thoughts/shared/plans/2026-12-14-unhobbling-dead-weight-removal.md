@@ -135,12 +135,12 @@ the documents that named them or named commands that no longer exist.
 
 #### Automated Verification
 
-- [ ] `git ls-files 'plugins/rpa/agents/*.md' | wc -l` prints `26` and `git ls-files 'plugins/rpa/commands/*.md' | wc -l` prints `8` (O-5)
-- [ ] `git grep -nE "parallel-worker|code-analyzer|implement_plan|test_suite" -- plugins/rpa` prints nothing (O-5)
-- [ ] `grep -nE "implement_plan\.md|test_suite\.md|parallel-worker|code-analyzer" README.md` prints nothing, and `grep -c "remains a deprecated 2.x alias" README.md` prints `0` (O-5)
-- [ ] `grep -rnE "/(rpa:)?(describe_pr|create_plan|create_test_plan|enhance_plan|enhance_research|iterate_plan|tech_debt_sweep)\b" plugins/rpa README.md docs --include='*.md' --exclude-dir=fixtures` prints nothing (O-8)
-- [ ] `for p in commands/validate_plan.md skills/create-test-plan/SKILL.md skills/tdd/SKILL.md skills/tdd/scripts/evidence.py skills/tdd/scripts/validate_session_log.py skills/create-plan/SKILL.md skills/implement-plan/SKILL.md; do test -f plugins/rpa/$p || echo MISSING $p; done` prints nothing (O-7)
-- [ ] `python3 scripts/validate_docs.py --root .` prints `docs validation OK` (O-2)
+- [x] `git ls-files 'plugins/rpa/agents/*.md' | wc -l` prints `26` and `git ls-files 'plugins/rpa/commands/*.md' | wc -l` prints `8` (O-5)
+- [x] `git grep -nE "parallel-worker|code-analyzer|implement_plan|test_suite" -- plugins/rpa` prints nothing (O-5)
+- [x] `grep -nE "implement_plan\.md|test_suite\.md|parallel-worker|code-analyzer" README.md` prints nothing, and `grep -c "remains a deprecated 2.x alias" README.md` prints `0` (O-5)
+- [x] `grep -rnE "/(rpa:)?(describe_pr|create_plan|create_test_plan|enhance_plan|enhance_research|iterate_plan|tech_debt_sweep)\b" plugins/rpa README.md docs --include='*.md' --exclude-dir=fixtures` prints nothing (O-8)
+- [x] `for p in commands/validate_plan.md skills/create-test-plan/SKILL.md skills/tdd/SKILL.md skills/tdd/scripts/evidence.py skills/tdd/scripts/validate_session_log.py skills/create-plan/SKILL.md skills/implement-plan/SKILL.md; do test -f plugins/rpa/$p || echo MISSING $p; done` prints nothing (O-7)
+- [x] `python3 scripts/validate_docs.py --root .` prints `docs validation OK` (O-2)
 
 ---
 
@@ -234,11 +234,14 @@ policy-input procedure), not whether they do.
 
 | Phase | State | Invariant pass | Commit |
 |---|---|---|---|
-| 1: The pilot harness is gone and CI no longer runs it | complete | O-1, O-2, O-3 hold; AGENTS.md `.github/` rule satisfied (the plan lists `ci.yml`); conventions §4 — the artifact gate still binds the validator and all ten fixtures | Phase 1 checkpoint |
+| 1: The pilot harness is gone and CI no longer runs it | complete | O-1, O-2, O-3 hold; AGENTS.md `.github/` rule satisfied (the plan lists `ci.yml`); conventions §4 — the artifact gate still binds the validator and all ten fixtures | `b2673a5` |
+| 2: Dead agents, aliases, and stale names are gone | complete | O-5, O-7, O-8 hold; dev-agent's five required paths and the skills behind its `/rpa:` tokens untouched; no link left dangling (docs gate OK) | Phase 2 checkpoint |
 
 ### Deviations
 
-None
+| ID | Phase | Plan says | Done instead | Reason | Obligation affected |
+|---|---|---|---|---|---|
+| D-1 | 2 | "The eight stale command names listed under Key Discoveries" | Also renamed `/research_codebase` to `/research-codebase` at `plugins/rpa/skills/research-codebase/references/artifact-contract.md:3` and `:98` | Same defect class, covered by O-8; the historical citation `commands/research_codebase.md … at plugin SHA a7de5f6` (`:5`) names a file at a commit and stays | None |
 
 ### Assumptions
 
