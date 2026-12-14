@@ -236,7 +236,7 @@ policy-input procedure), not whether they do.
 |---|---|---|---|
 | 1: The pilot harness is gone and CI no longer runs it | complete | O-1, O-2, O-3 hold; AGENTS.md `.github/` rule satisfied (the plan lists `ci.yml`); conventions §4 — the artifact gate still binds the validator and all ten fixtures | `b2673a5` |
 | 2: Dead agents, aliases, and stale names are gone | complete | O-5, O-7, O-8 hold; dev-agent's five required paths and the skills behind its `/rpa:` tokens untouched; no link left dangling (docs gate OK) | `07e3042` |
-| 3: One docs gate, and the release is 3.0.0 | complete | O-3, O-4, O-6 hold; the required job keys are unchanged; final-tree run of every automated criterion in the plan passed after the last edit | Phase 3 checkpoint |
+| 3: One docs gate, and the release is 3.0.0 | complete | O-3, O-4, O-6 hold; the required job keys are unchanged; final-tree run of every automated criterion in the plan passed after the last edit | `e467594` |
 
 ### Deviations
 
