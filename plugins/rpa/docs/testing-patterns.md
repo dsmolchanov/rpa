@@ -1,6 +1,6 @@
 # Testing Patterns Reference
 
-Shared reference for the `tdd`, `create-test-plan`, and `test-suite` workflows (the `/test_suite` command remains a deprecated 2.x alias). Extracted from `/tdd` so workflows orchestrate while this document teaches.
+Shared reference for the `tdd`, `create-test-plan`, and `test-suite` workflows. Extracted from `/tdd` so workflows orchestrate while this document teaches.
 
 ## Unit Test Pattern (Jest/Vitest)
 

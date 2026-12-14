@@ -1,6 +1,6 @@
 # Test and verification plan — artifact contract
 
-Single source of truth for `/create_test_plan` output. The artifact is a
+Single source of truth for `/create-test-plan` output. The artifact is a
 feature-scoped blueprint consumed by `/tdd`; it is not a generated test suite.
 
 ## Path

@@ -267,7 +267,7 @@ God Modules Index Generated!
 
 ## Quick Actions
 - `/refactor src/utils/helpers.ts` - Refactor worst file
-- `/tech_debt_sweep` - Full debt analysis including these
+- `/tech-debt-sweep` - Full debt analysis including these
 - View trends: `cat thoughts/shared/debt/*-god-modules-index.md`
 ```
 

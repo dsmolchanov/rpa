@@ -40,7 +40,7 @@ read-only for this workflow.
 The output document — path pattern, frontmatter schema, body template, and
 follow-up semantics — is defined once in
 [`references/artifact-contract.md`](references/artifact-contract.md).
-Consumers (`/create_plan`, `/enhance_research`) depend on that exact shape;
+Consumers (`/create-plan`, `/enhance-research`) depend on that exact shape;
 emit it precisely.
 
 ## Process guidance
@@ -136,8 +136,8 @@ The task is complete when:
 | Gate | Applicability | Runner | When | Mode | Evidence |
 |---|---|---|---|---|---|
 | Metadata correctness | every document | `scripts/spec_metadata.sh` | before writing | blocking | script output used in frontmatter |
-| Artifact schema | every document | `evals/public/validate_artifact.py` (binds `references/artifact-contract.md`; fixture-proven in CI; also enforced independently by the eval harness, which counts a rejected artifact as a workflow failure) | before finishing | blocking | validator exit 0 on the produced document |
-| Kernel/docs hygiene | this repo's own kernel files | `docs-validate` CI job | on PR | blocking | CI status |
+| Artifact schema | every document | `evals/public/validate_artifact.py` (binds `references/artifact-contract.md`; fixture-proven in CI) | before finishing | blocking | validator exit 0 on the produced document |
+| Kernel/docs hygiene | this repo's own kernel files | `scripts/validate_docs.py` in the `unit` CI job | on PR | blocking | CI status |
 
 `not_applicable` outcomes must be stated with a reason (e.g. permalinks:
 not applicable — commit not pushed).

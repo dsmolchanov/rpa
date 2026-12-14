@@ -1,6 +1,6 @@
 # Implementation plan — artifact contract
 
-Single source of truth for the `/create_plan` output shape. It preserves the
+Single source of truth for the `/create-plan` output shape. It preserves the
 stable sections consumed by the plan iteration, enhancement, implementation,
 and validation workflows while removing universal approval pauses and fake
 verification commands.
