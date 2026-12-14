@@ -49,7 +49,7 @@ pin, and nothing it requires is gone.
 
 - Not removing the five debt-scan agents (`dependency-auditor`, `debt-scanner`, `architecture-guard`, `docs-auditor`, `config-auditor`). They are the agents `/tech-debt-sweep` selects by description (A-2).
 - Not rewriting `/refactor`, the test-suite agent fleet, the legacy commands, `/validate_plan`, the TDD evidence kernel, or the Stop hooks. Those are follow-ups.
-- Not touching root `AGENTS.md`, `CLAUDE.md`, or `.github/workflows/codex-review-window.yml`. The owner declined moving rpa to the reusable gate and the v2 fleet policy (2026-12-14); the inline gate fails closed on this repository and stays.
+- Not touching root `AGENTS.md`, `CLAUDE.md`, or `.github/workflows/codex-review-window.yml`. The owner declined moving rpa to the reusable gate and the v2 fleet policy (2026-12-14); the inline gate stays. It passes advisorily when no Codex formal review exists on this or the ten most recent pull requests within seven days, which is the usual case here because a clean Codex verdict arrives as a comment, not a review.
 - Not removing or renaming the `lint`, `e2e`, `coverage`, or `integration` jobs, although they do nothing in this repository: their names are required contexts.
 - Not moving `validate_artifact.py`, the TDD session-log fixtures, or the one-pager fixtures.
 - Not editing historical documents under `thoughts/` that name removed files.
