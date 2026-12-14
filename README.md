@@ -36,6 +36,20 @@ This approach reduces errors, improves code quality, and creates documentation t
 | `/tech-debt-sweep` | Scan codebase for technical debt and generate paydown plan |
 | `/tech_debt_trends` | Analyze technical debt trends over time |
 
+### Changes in 3.0.0
+
+- Removed the deprecated aliases `/rpa:implement_plan` and `/rpa:test_suite`.
+  Use `/rpa:implement-plan` and `/rpa:test-suite`, canonical since 2.4.0 and
+  2.3.0.
+- Removed two agents no workflow used: the parallel work-stream orchestrator
+  (parallel implementation is not part of `implement-plan`) and the general
+  code analyzer (for bug finding use the native `/code-review`).
+- Removed the research-codebase pilot's eval harness (closed 2026-08-03). The
+  research artifact validator stays at
+  `skills/research-codebase/evals/public/validate_artifact.py`.
+- Documents that still named commands by their old underscore names now use
+  the current hyphenated skill names.
+
 ### Changes in 2.4.1
 
 - The test-plan contract states that `TEST` is a literal segment of the

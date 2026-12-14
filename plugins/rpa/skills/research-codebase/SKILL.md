@@ -137,7 +137,7 @@ The task is complete when:
 |---|---|---|---|---|---|
 | Metadata correctness | every document | `scripts/spec_metadata.sh` | before writing | blocking | script output used in frontmatter |
 | Artifact schema | every document | `evals/public/validate_artifact.py` (binds `references/artifact-contract.md`; fixture-proven in CI) | before finishing | blocking | validator exit 0 on the produced document |
-| Kernel/docs hygiene | this repo's own kernel files | `docs-validate` CI job | on PR | blocking | CI status |
+| Kernel/docs hygiene | this repo's own kernel files | `scripts/validate_docs.py` in the `unit` CI job | on PR | blocking | CI status |
 
 `not_applicable` outcomes must be stated with a reason (e.g. permalinks:
 not applicable — commit not pushed).

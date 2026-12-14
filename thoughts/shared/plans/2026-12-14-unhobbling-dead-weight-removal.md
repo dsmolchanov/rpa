@@ -163,12 +163,12 @@ tree that ships.
 
 #### Automated Verification
 
-- [ ] `python3 -c "import yaml;print(sorted(yaml.safe_load(open('.github/workflows/ci.yml'))['jobs']))"` prints `['coverage', 'e2e', 'integration', 'lint', 'unit']` (O-3, O-4)
-- [ ] `grep -c "validate_docs.py --root" .github/workflows/ci.yml` prints `1` (O-4)
-- [ ] `python3 -c "import json;print(json.load(open('plugins/rpa/.claude-plugin/plugin.json'))['version'], json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['version'])"` prints `3.0.0 3.0.0` (O-6)
-- [ ] `grep -n "^### Changes in 3.0.0" README.md` prints one line (O-6)
-- [ ] `python3 scripts/validate_docs.py --self-test` and `python3 scripts/validate_docs.py --root .` both succeed (O-2)
-- [ ] `python3 plugins/rpa/hooks/test_run_gate.py`, `python3 plugins/rpa/skills/tdd/scripts/test_evidence.py`, `python3 plugins/rpa/skills/tdd/scripts/test_validate_session_log.py`, and `python3 plugins/rpa/skills/one-pager/scripts/test_onepager.py` each exit 0 (O-2)
+- [x] `python3 -c "import yaml;print(sorted(yaml.safe_load(open('.github/workflows/ci.yml'))['jobs']))"` prints `['coverage', 'e2e', 'integration', 'lint', 'unit']` (O-3, O-4)
+- [x] `grep -c "validate_docs.py --root" .github/workflows/ci.yml` prints `1` (O-4)
+- [x] `python3 -c "import json;print(json.load(open('plugins/rpa/.claude-plugin/plugin.json'))['version'], json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['version'])"` prints `3.0.0 3.0.0` (O-6)
+- [x] `grep -n "^### Changes in 3.0.0" README.md` prints one line (O-6)
+- [x] `python3 scripts/validate_docs.py --self-test` and `python3 scripts/validate_docs.py --root .` both succeed (O-2)
+- [x] `python3 plugins/rpa/hooks/test_run_gate.py`, `python3 plugins/rpa/skills/tdd/scripts/test_evidence.py`, `python3 plugins/rpa/skills/tdd/scripts/test_validate_session_log.py`, and `python3 plugins/rpa/skills/one-pager/scripts/test_onepager.py` each exit 0 (O-2)
 
 ---
 
@@ -225,7 +225,7 @@ policy-input procedure), not whether they do.
 
 ## Implementation Record
 
-**Status**: in_progress
+**Status**: complete
 **Base**: `670d936` on `chore/3.0.0-dead-weight` (branched from `origin/master`; tree identical to the plan's `df75f0c`)
 **Baseline**: `python3 scripts/validate_docs.py --self-test` (59 cases) and `--root .` OK; `test_run_gate.py`, `test_evidence.py`, `test_validate_session_log.py`, `test_onepager.py` all exit 0 — no pre-existing failures
 **Last updated**: 2026-12-14
@@ -235,7 +235,8 @@ policy-input procedure), not whether they do.
 | Phase | State | Invariant pass | Commit |
 |---|---|---|---|
 | 1: The pilot harness is gone and CI no longer runs it | complete | O-1, O-2, O-3 hold; AGENTS.md `.github/` rule satisfied (the plan lists `ci.yml`); conventions §4 — the artifact gate still binds the validator and all ten fixtures | `b2673a5` |
-| 2: Dead agents, aliases, and stale names are gone | complete | O-5, O-7, O-8 hold; dev-agent's five required paths and the skills behind its `/rpa:` tokens untouched; no link left dangling (docs gate OK) | Phase 2 checkpoint |
+| 2: Dead agents, aliases, and stale names are gone | complete | O-5, O-7, O-8 hold; dev-agent's five required paths and the skills behind its `/rpa:` tokens untouched; no link left dangling (docs gate OK) | `07e3042` |
+| 3: One docs gate, and the release is 3.0.0 | complete | O-3, O-4, O-6 hold; the required job keys are unchanged; final-tree run of every automated criterion in the plan passed after the last edit | Phase 3 checkpoint |
 
 ### Deviations
 
@@ -245,11 +246,11 @@ policy-input procedure), not whether they do.
 
 ### Assumptions
 
-None
+- (Phase 3) O-6 asks the changelog to name each removal, while the Phase 2 criterion greps the whole README for the two removed agents' names and the old command names → the 3.0.0 entry identifies the two agents by role and the renamed commands by class, so both hold; the aliases are named literally, which the Phase 2 pattern (`implement_plan\.md|test_suite\.md`) does not match.
 
 ### Out-of-scope Findings
 
-None
+- `plugins/rpa/skills/research-codebase/evals/public/validate_artifact.py:41` still calls its gate "the repo's docs-validate CI gate"; the gate now runs inside `unit` (the fixture directory `tests/fixtures/docs-validate` keeps the name). Comment only.
 
 ### Awaiting Human Verification
 
